@@ -1,0 +1,70 @@
+name: Notebooks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Mondays, so a new r4pm release shows up without changes to the Guide
+    - cron: "0 5 * * 1"
+
+jobs:
+  notebooks:
+    name: Notebooks (r4pm ${{ matrix.r4pm }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # pinned: the version the notebooks install. latest: the newest release, which the
+        # notebooks will move to.
+        r4pm: [pinned, latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the exercise tags
+        run: python scripts/check_exercise_tags.py
+
+      - name: Check the exercise notebooks
+        run: python scripts/make_exercises.py --check
+
+      - name: Install r4pm
+        run: |
+          pinned=$(grep -ohE 'r4pm\[polars\]==[0-9][0-9.]*' notebooks/*.ipynb | sort -u)
+          if [ "$(echo "$pinned" | wc -l)" -ne 1 ]; then
+            echo "The notebooks pin different versions: $pinned"
+            exit 1
+          fi
+          if [ "${{ matrix.r4pm }}" = latest ]; then
+            pip install "r4pm[polars]"
+            # The setup cells would install the pinned version again
+            sed -i 's/r4pm\[polars\]==[0-9][0-9.]*/r4pm[polars]/' notebooks/*.ipynb
+          else
+            pip install "$pinned"
+          fi
+          pip install nbconvert nbclient ipykernel
+          python -c "from importlib.metadata import version; print('r4pm', version('r4pm'))"
+
+      - name: Execute the notebooks
+        working-directory: notebooks
+        env:
+          MALLOC_ARENA_MAX: "2"
+        run: |
+          for notebook in 1-event-data 2-discovery-and-conformance 3-object-centric; do
+            echo "::group::$notebook"
+            jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 \
+              --output-dir ../executed "$notebook.ipynb"
+            echo "::endgroup::"
+          done
+
+      - name: Upload the executed notebooks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: executed-notebooks-${{ matrix.r4pm }}
+          path: executed/
+          if-no-files-found: ignore

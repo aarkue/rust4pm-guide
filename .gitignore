@@ -1,0 +1,7 @@
+target/
+.ipynb_checkpoints/
+__pycache__/
+rust/alignment-scaling.csv
+notebooks/data/
+data/my-applications.xes.gz
+executed/

@@ -1,0 +1,8 @@
+[package]
+name = "rust4pm-guide"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+process_mining = "0.7.1"
+rayon = "1.12.0"

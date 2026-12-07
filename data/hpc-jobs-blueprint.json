@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "events",
+      "op": {
+        "type": "source",
+        "source_id": "events",
+        "table": "main"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "type": "single",
+      "node": "events",
+      "target": {
+        "type": "event",
+        "event_type": {
+          "type": "column",
+          "column": "activity"
+        },
+        "timestamp": {
+          "type": "value",
+          "source": {
+            "type": "column",
+            "column": "timestamp"
+          }
+        },
+        "objects": [
+          {
+            "object": {
+              "id": {
+                "type": "column",
+                "column": "job_id"
+              }
+            },
+            "qualifier": {
+              "type": "constant",
+              "value": "job"
+            }
+          },
+          {
+            "object": {
+              "id": {
+                "type": "column",
+                "column": "user"
+              }
+            },
+            "qualifier": {
+              "type": "constant",
+              "value": "user"
+            }
+          },
+          {
+            "object": {
+              "id": {
+                "type": "column",
+                "column": "project"
+              }
+            },
+            "qualifier": {
+              "type": "constant",
+              "value": "project"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "single",
+      "node": "events",
+      "target": {
+        "type": "object",
+        "object_type": {
+          "type": "constant",
+          "value": "job"
+        },
+        "id": {
+          "type": "column",
+          "column": "job_id"
+        },
+        "attributes": [
+          {
+            "source_column": "partition",
+            "name": "partition"
+          },
+          {
+            "source_column": "nodes",
+            "name": "nodes"
+          },
+          {
+            "source_column": "walltime_h",
+            "name": "walltime_h"
+          }
+        ]
+      }
+    },
+    {
+      "type": "single",
+      "node": "events",
+      "target": {
+        "type": "object",
+        "object_type": {
+          "type": "constant",
+          "value": "user"
+        },
+        "id": {
+          "type": "column",
+          "column": "user"
+        },
+        "attributes": [
+          {
+            "source_column": "project",
+            "name": "project"
+          }
+        ]
+      }
+    },
+    {
+      "type": "single",
+      "node": "events",
+      "target": {
+        "type": "object",
+        "object_type": {
+          "type": "constant",
+          "value": "project"
+        },
+        "id": {
+          "type": "column",
+          "column": "project"
+        }
+      }
+    }
+  ]
+}
