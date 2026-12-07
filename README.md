@@ -7,9 +7,9 @@ Most examples are based on an object-centric version of the publicly available r
 
 | Chapter | Topic | |
 | --- | --- | --- |
-| [1. Event data](notebooks/1-event-data.ipynb) | Object-centric event data, DataFrames, flattening, variants, extraction from tables | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aarkue/rust4pm-guide/blob/main/notebooks/1-event-data.ipynb) |
-| [2. Discovery and conformance](notebooks/2-discovery-and-conformance.ipynb) | DFG, process tree, Inductive Miner, a reference model of the offers, alignments | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aarkue/rust4pm-guide/blob/main/notebooks/2-discovery-and-conformance.ipynb) |
-| [3. Object-centric analysis](notebooks/3-object-centric.ipynb) | OC-DFG, object-centric Petri nets, OC-DECLARE, your own constraints | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aarkue/rust4pm-guide/blob/main/notebooks/3-object-centric.ipynb) |
+| [1. Event data](notebooks/1-event-data.ipynb) | Object-centric event data, DataFrames, flattening, variants, extraction from tables | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aarkue/rust4pm-guide/blob/main/exercises/1-event-data.ipynb) |
+| [2. Discovery and conformance](notebooks/2-discovery-and-conformance.ipynb) | DFG, process tree, Inductive Miner, a reference model of the offers, alignments | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aarkue/rust4pm-guide/blob/main/exercises/2-discovery-and-conformance.ipynb) |
+| [3. Object-centric analysis](notebooks/3-object-centric.ipynb) | OC-DFG, object-centric Petri nets, OC-DECLARE, your own constraints | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aarkue/rust4pm-guide/blob/main/exercises/3-object-centric.ipynb) |
 | [4. Rust (optional)](rust/README.md) | Streaming XES, parallel alignments, and a function of your own with `#[register_binding]` | |
 
 Chapters 1 to 3 only require Python and take about 45 minutes each.
@@ -17,7 +17,7 @@ Chapter 4 is optional and requires a Rust installation.
 Each chapter contains exercises.
 In `notebooks/`, their solutions are in hidden cells and collapsed sections.
 
-**Google Colab.** A notebook can be opened in Colab through its badge (this requires a Google account).
+**Google Colab.** The badges open the exercise notebooks in Colab (this requires a Google account).
 The first cell installs r4pm and downloads the data.
 
 **Locally.** The folder [exercises](exercises) contains the notebooks without solutions and outputs.
