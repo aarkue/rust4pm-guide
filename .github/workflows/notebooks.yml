@@ -34,15 +34,15 @@ jobs:
 
       - name: Install r4pm
         run: |
-          pinned=$(grep -ohE 'r4pm\[polars\]==[0-9][0-9.]*' notebooks/*.ipynb | sort -u)
+          pinned=$(grep -ohE 'r4pm\[polars,progress\]==[0-9][0-9.]*' notebooks/*.ipynb | sort -u)
           if [ "$(echo "$pinned" | wc -l)" -ne 1 ]; then
             echo "The notebooks pin different versions: $pinned"
             exit 1
           fi
           if [ "${{ matrix.r4pm }}" = latest ]; then
-            pip install "r4pm[polars]"
+            pip install "r4pm[polars,progress]"
             # The setup cells would install the pinned version again
-            sed -i 's/r4pm\[polars\]==[0-9][0-9.]*/r4pm[polars]/' notebooks/*.ipynb
+            sed -i 's/r4pm\[polars,progress\]==[0-9][0-9.]*/r4pm[polars,progress]/' notebooks/*.ipynb
           else
             pip install "$pinned"
           fi

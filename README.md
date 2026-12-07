@@ -28,7 +28,7 @@ git clone https://github.com/aarkue/rust4pm-guide
 cd rust4pm-guide
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install "r4pm[polars]==0.7.1" jupyterlab
+pip install "r4pm[polars,progress]==0.7.1" jupyterlab
 jupyter lab exercises
 ```
 
